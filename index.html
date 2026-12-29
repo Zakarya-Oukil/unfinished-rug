@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The unfinished rug</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="The unfinished rug">
+<meta property="og:description" content="I made you something.">
+<link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* One fixed palette, day and night. Each scene's ground colours are in SC, in the script. */
+:root{--wool:#fff4ee;--deep:#4a0a1e;--saff:#f5ad27}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y mandatory;background:#8f1534}
+body{margin:0;color-scheme:light;color:var(--wool);font:18px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Rakkas,Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px)}h2{font-size:clamp(36px,5.4vw,60px)}
+p{margin:0 0 1em;max-width:32em}canvas{display:block}
+#bg,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bg{z-index:-1}#fx{z-index:5}
+section{min-height:100vh;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;align-items:center;overflow:clip;padding:28px max(6vw,20px) 88px}
+.dark{color:var(--deep)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,5vw,72px);align-items:center;width:100%;max-width:1140px;margin:auto}
+.pic{width:min(100%,58vh);margin:auto}section:has([data-m]) .pic{width:min(100%,78vh)}.pic canvas{width:100%;touch-action:pan-y}
+section:nth-of-type(odd) .flip{order:2}
+@media(max-width:680px){.two{grid-template-columns:1fr}.pic{width:min(78vw,40vh)}section:has([data-m]) .pic{width:min(100%,52vh)}section{padding-top:16px}h1{font-size:36px}p{font-size:17px;line-height:1.5}section:nth-of-type(odd) .flip{order:0}section{padding-bottom:96px}}
+#next{position:fixed;z-index:6;left:50%;bottom:18px;transform:translateX(-50%);min-height:48px;padding:10px 24px;border:0;border-radius:6px;background:var(--saff);color:var(--deep);font:600 17px/1 Figtree,system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 0 #0003}
+#next:active{translate:0 3px;box-shadow:0 2px 0 #0003}#next[hidden]{display:none}
+button:focus-visible{outline:3px solid var(--wool);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="bg" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+
+<section><div class="two"><div>
+<h1><span id="hi"></span>I made you a rug, but I couldn’t finish it alone</h1>
+<p>In Tébessa, people weave what matters to them into wool. I can’t weave, so I wrote this one in code. Every pattern in it is something about you.</p></div>
+<div class="pic"><canvas id="top" role="img" aria-label="A colourful rug hanging from a beam, its last part still bare threads"></canvas></div></div></section>
+
+<section><div class="two"><div class="pic flip"><canvas data-m="hand" role="img" aria-label="Woven hand, waving"></canvas></div><div>
+<h2>The open hand</h2><p>For your kindness. The charities, the volunteering, all the people you show up for. You don’t talk about caring, you just go and do it.</p></div></div></section>
+
+<section class="dark"><div class="two"><div class="pic flip"><canvas data-m="sun" role="img" aria-label="Woven sun, glowing"></canvas></div><div>
+<h2>The sun</h2><p>For your smile. It’s beautiful, and I’ve been trying to act normal about it for a while now.</p></div></div></section>
+
+<section class="dark"><div class="two"><div class="pic flip"><canvas data-m="wave" role="img" aria-label="Woven ripples, shaking like laughter"></canvas></div><div>
+<h2>The ripple</h2><p>For your laugh. It’s the cutest sound I know, and causing it is one of my favourite things to do.</p></div></div></section>
+
+<section class="dark"><div class="two"><div class="pic flip"><canvas data-m="arch" role="img" aria-label="Woven Roman arch, humming like a voice"></canvas></div><div>
+<h2>The arch of Tébessa</h2><p>For your accent. That astonishing Tebessi accent. You could read me a bus timetable and I’d ask you to read it again.</p></div></div></section>
+
+<section><div class="two"><div class="pic flip"><canvas data-m="bird" role="img" aria-label="Woven bird, flying"></canvas></div><div>
+<h2>The bird</h2><p>For your mind, and for how you’re somehow active everywhere at once. You’re one of the smartest people I know, and you use it to make things better.</p></div></div></section>
+
+<section class="dark"><div class="two"><div class="pic flip"><canvas data-m="step" role="img" aria-label="Woven steps, lighting up one by one"></canvas></div><div>
+<h2>The steps</h2><p>For what you do to me. You make me want to do better in my life, and then you make me believe I can.</p></div></div></section>
+
+<style>.true>div{max-width:760px;margin:auto}.true p{font-size:clamp(19px,2.6vw,25px);line-height:1.5}</style>
+<section class="true"><div>
+<h2>Now the part that scares me</h2>
+<p>You’re my friend, and I was afraid that saying this could cost me that. I almost kept it to myself.</p>
+<p>But I like you. So much, and as more than a friend. I’d rather be honest with you than start another year pretending I’m not.</p>
+<p>So this is my risk of the year. It’s my risk, not yours. You don’t owe me a yes, and our friendship is not the price of a no.</p>
+</div></section>
+
+<style>
+.ask{padding-bottom:28px}.ask .pic{width:min(100%,72vh)}
+#say{min-height:10.5em}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px}.go :first-child{grid-column:1/3}
+.go button{font:600 17px/1.25 Figtree,system-ui,sans-serif;min-height:54px;padding:10px;border:2px solid var(--wool);border-radius:6px;background:#4a0a1e66;color:var(--wool);cursor:pointer}
+.go button:hover{background:#4a0a1ea0}.go button[aria-pressed=true]{background:var(--wool);color:var(--deep)}
+.note{font-size:15px;margin:14px 0 0}
+@media(max-width:680px){.ask .pic{width:min(80vw,38vh)}.ask p{font-size:16px;line-height:1.5}#say{min-height:9.6em}.ask{padding-top:14px;padding-bottom:12px}.ask .two{gap:8px}.ask h2{font-size:32px}.note{font-size:14px;line-height:1.4;margin-top:10px}.ask .pic{width:min(78vw,35vh)}#say{min-height:8.8em}}
+</style>
+<section class="ask"><div class="two">
+<div class="pic"><canvas id="end" role="img" aria-label="The bare end of the rug, a pink thread and a saffron thread hanging side by side"></canvas></div>
+<div><div id="say" aria-live="polite"><h2>Will you be my girlfriend?</h2>
+<p>I’d like you by my side in 2027, and in the years after it. The last part of the rug is still empty, because it isn’t mine to weave alone.</p></div>
+<div class="go" id="go">
+<button id="yes" aria-pressed="false">Yes, weave it with me</button>
+<button id="time" aria-pressed="false">I need some time</button>
+<button id="friend" aria-pressed="false">I’d rather stay friends</button></div>
+<p class="note">Every answer is a good answer if it’s the true one. This page doesn’t send me anything, so you can press freely. <span id="by"></span></p></div>
+</div></section>
+
+<button id="next">Begin</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script>{
+/* ---- EDIT ME ---- */
+const HER_NAME = "Roudi";        // e.g. "Amina" (left empty, the page simply has no name)
+const MY_NAME  = "Zakarya";
+/* ----------------- */
+const $=i=>document.getElementById(i),G=self.gsap,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(HER_NAME)$('hi').textContent=HER_NAME+', ';
+$('by').textContent='— '+MY_NAME;
+
+/* Scenes: ground, silk highlight, how many hearts show, heartbeat strength */
+const SC=[['#8f1534','#c22b50',.7,.3],['#0b555c','#177f86',.35,0],['#f2a51d','#ffcf66',.4,0],['#ee86a3','#ffbccb',.7,.2],['#ffd3d0','#fff1ea',.7,0],
+['#3b1040','#7b2c6b',.45,0],['#f2a51d','#ffcf66',.5,0],['#2a0511','#7a1436',.5,1],['#8f1534','#c22b50',1,.7]]
+.map(([a,b,h,p])=>[...[a,b].flatMap(x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255)),h,p]);
+const secs=[...document.querySelectorAll('section')];
+let love=0; // rises after a yes
+
+/* ---------- silk + hearts shader ---------- */
+const bg=$('bg'),gl=bg.getContext('webgl',{antialias:false});let U=null,mx=.5,my=.5,sx=.5,sy=.5;
+if(gl){
+ const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;
+uniform vec2 r,m;uniform float t,h,b,l,q;uniform vec3 a,c;
+float d2(vec2 v){return dot(v,v);}
+float heart(vec2 p){p.y+=.55;p.x=abs(p.x);
+ if(p.y+p.x>1.)return sqrt(d2(p-vec2(.25,.75)))-.35355;
+ return sqrt(min(d2(p-vec2(0.,1.)),d2(p-.5*max(p.x+p.y,0.))))*sign(p.x-p.y);}
+float rnd(float n){return fract(sin(n*91.7)*4375.5);}
+void main(){
+ float k=min(r.x,r.y);vec2 u=(gl_FragCoord.xy-.5*r)/k,w=u*1.25,M=(m-.5)*r/k;
+ w+=.12*(M-u)*exp(-3.*d2(u-M));
+ for(float i=1.;i<4.;i++){w.x+=.42/i*sin(i*1.7*w.y+t*.22+i);w.y+=.38/i*cos(i*1.5*w.x-t*.17+i*2.);}
+ float f=.5+.5*sin(w.x*2.6+w.y*3.4),s=pow(f,3.);
+ vec3 o=mix(a*.86,mix(a,c,.75),smoothstep(0.,1.,f));o=mix(o,c,s*.45);
+ o=mix(o,c,.35*exp(-9.*d2(u-M)));
+ float H=0.,E=0.;
+ for(float i=0.;i<14.;i++){
+  float z=rnd(i+3.),vis=smoothstep(i/14.,i/14.+.1,h);
+  float y=fract(rnd(i)+t*(.012+.022*z)*(1.+l*3.))*1.5-.75;
+  vec2 P=vec2((rnd(i+7.)-.5)*r.x/k*1.1+.05*sin(t*.5+i*2.),y*r.y/k*1.05);
+  float S=(.045+.12*z*z)*(1.+.16*b),g=.35*sin(t*.4+i);vec2 v=u-P;
+  v=mat2(cos(g),-sin(g),sin(g),cos(g))*v;float d=heart(v/S)*S;
+  H+=vis*(1.-smoothstep(-.002,.004+.012*z,d))*(.16+.16*(1.-z));
+  E+=vis*exp(-abs(d)*70.)*.22;}
+ o=mix(o,mix(c,vec3(1.,.8,.84),.35),clamp(H+E*(1.+b)+l*.05,0.,.75));
+ vec2 x=floor(gl_FragCoord.xy/(2.*q));o*=1.+(mod(x.x+x.y,2.)-.5)*.035;
+ o*=1.+.05*b;gl_FragColor=vec4(o,1.);}`));
+ gl.linkProgram(pr);
+ if(gl.getProgramParameter(pr,gl.LINK_STATUS)){
+  gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'p');
+  const at=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
+  U=n=>gl.getUniformLocation(pr,n);const c={};const f=U;U=n=>c[n]??=f(n);
+ }else console.log(gl.getProgramInfoLog(pr));
+}
+if(!U)bg.style.display='none';
+const place=()=>{ // position between scenes, as a decimal
+ const y=scrollY;let i=0;while(i<secs.length-1&&secs[i+1].offsetTop<=y+1)i++;
+ const n=secs[i+1];return n?i+Math.max(0,(y-secs[i].offsetTop)/(n.offsetTop-secs[i].offsetTop)):i};
+function back(t){
+ const p=place(),i=Math.floor(p),A=SC[i],B=SC[i+1]||A,f=p-i,v=A.map((x,j)=>x+(B[j]-x)*f);
+ if(!U){document.documentElement.style.background=`rgb(${v.slice(0,3).map(x=>x*255)})`;return}
+ const q=Math.min(devicePixelRatio||1,1.25),w=innerWidth*q|0,h=innerHeight*q|0;
+ if(bg.width!==w||bg.height!==h){bg.width=w;bg.height=h;gl.viewport(0,0,w,h)}
+ sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
+ const k=t%1.1,beat=Math.exp(-((k-.1)**2)*160)+.6*Math.exp(-((k-.34)**2)*160);
+ gl.uniform2f(U('r'),w,h);gl.uniform2f(U('m'),sx,1-sy);gl.uniform1f(U('t'),t+20);gl.uniform1f(U('q'),q);
+ gl.uniform3f(U('a'),v[0],v[1],v[2]);gl.uniform3f(U('c'),v[3],v[4],v[5]);
+ gl.uniform1f(U('h'),v[6]*1.1);gl.uniform1f(U('b'),beat*v[7]);gl.uniform1f(U('l'),love);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+}
+
+/* ---------- stitches ---------- */
+const R='#a81a3e',D='#4a0a1e',W='#fff4ee',S='#f5ad27',T='#0f767d',P='#f08aa6';
+// ground, main colour (#), accent (o)
+const M={
+hand:[T,W,S,'....#.#....','..#.#.#.#..','..#.#.#.#..','..#.#.#.#..','#.#######.#','#.###o###.#','.#########.','..#######..','....###....'],
+sun:[R,S,W,'.....#.....','.#...#...#.','..#.###.#..','...##o##...','####ooo####','...##o##...','..#.###.#..','.#...#...#.','.....#.....'],
+wave:[D,P,W,'#....o....#','.#..o.o..#.','..#o...o#..','..o#...#o..','.o..#.#..o.','o....#....o','.o..#.#..o.','..o#...#o..','..#o...o#..'],
+arch:[R,W,S,'###########','#.#.#.#.#.#','###########','###.....###','##...o...##','##..ooo..##','##..ooo..##','##..ooo..##','##..ooo..##'],
+bird:[T,W,S,'#.........#','##.......##','###..o..###','.###ooo###.','..#######..','...#####...','....###....','...##.##...','..##...##..'],
+step:[T,S,R,'....###....','....#o#....','...##o##...','...#ooo#...','..##ooo##..','..#ooooo#..','.##ooooo##.','.#ooooooo#.','###########']};
+// how each motif lives once woven: [dx, dy, light] in stitches
+const dist=(r,c)=>Math.hypot(r-5,c-6);
+const live={
+hand:(r,c,t)=>[Math.sin(t*3.2)*Math.max(0,6.5-r)*.14,0,Math.max(0,Math.sin(t*2.2-dist(r,c)))*.25],
+sun:(r,c,t,k)=>{const d=dist(r,c),a=d?.32*(1+Math.sin(t*2.2+d*.4))*Math.min(1,d/3):0;return[(c-6)/(d||1)*a,(r-5)/(d||1)*a,(k==='o'?.1:.3)*(1+Math.sin(t*2.2))/2]},
+wave:(r,c,t)=>{const g=.5+.5*Math.sin(t*1.3);return[0,Math.sin(t*9+c*.9)*.42*g,Math.max(0,Math.sin(t*4-dist(r,c)*1.1))*.3]},
+arch:(r,c,t,k)=>k==='o'?[0,0,.5*Math.abs(Math.sin(t*4+r*.9)*Math.sin(t*1.7+c))]:[0,r<4?Math.sin(t*5+c*.9)*.22*(.5+.5*Math.sin(t*1.1)):0,0],
+bird:(r,c,t)=>{const d=Math.abs(c-6);return[0,Math.sin(t*4.4)*d**1.5*.11-Math.sin(t*4.4-.9)*.35,0]},
+step:(r,c,t)=>{const y=12-(t*4%16),n=Math.max(0,1-Math.abs(r-y)*.6);return[0,-n*.35,n*.5]}};
+
+function knot(x,X,Y,s,col,r,c,li=0){
+ x.fillStyle=col;x.fillRect(X,Y,s+.5,s+.5);
+ x.fillStyle=(r*7+c*13)%5<2?'#0000001c':'#ffffff12';x.fillRect(X,Y,s+.5,s+.5);
+ x.fillStyle='#0000002b';x.fillRect(X,Y+s*.84,s+.5,s*.16);
+ x.fillStyle='#ffffff26';x.fillRect(X+s*.2,Y+s*.15,s*.3,s*.5);
+ if(li>.01){x.fillStyle=`rgba(255,240,190,${li})`;x.fillRect(X,Y,s+.5,s+.5)}
+}
+function fit(cv,ratio){
+ const w=cv.clientWidth,q=Math.min(devicePixelRatio||1,2),W2=Math.round(w*q),H2=Math.round(w*ratio*q);
+ if(cv.width!==W2||cv.height!==H2){cv.width=W2;cv.height=H2}
+ const x=cv.getContext('2d');x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,w,w*ratio+1);return[x,w]}
+const hash=n=>{const v=Math.sin(n*127.1)*43758.5;return v-Math.floor(v)};
+const ease=v=>{v=Math.min(1,Math.max(0,v));return 1-(1-v)**3};
+
+const motifs=[...document.querySelectorAll('[data-m]')].map(cv=>{
+ const [g,a,b,...m]=M[cv.dataset.m],o={cv,g,a,b,fn:live[cv.dataset.m],in:still||!G?1:0,on:false,px:-99,py:-99,
+  cells:['...........',...m,'...........'].flatMap((s,r)=>[...'.'+s+'.'].map((k,c)=>({r,c,k})))};
+ cv.addEventListener('pointermove',e=>{const q=cv.getBoundingClientRect(),s=q.width/19;o.px=(e.clientX-q.left)/s-3;o.py=(e.clientY-q.top)/s-3});
+ cv.addEventListener('pointerleave',()=>o.px=-99);
+ return o});
+function drawMotif(o,t){
+ const [x,w]=fit(o.cv,17/19),s=w/19;
+ for(const layer of [0,1])for(const {r,c,k} of o.cells){
+  if(layer&&k==='.')continue;
+  const h=hash(r*13+c+layer*200),p=ease((o.in*2.1-h*.8-layer*.3));if(p<=0)continue;
+  let dx=0,dy=0,li=0;
+  if(layer&&!still)[dx,dy,li]=o.fn(r,c,t,k).map(v=>v*p);
+  // stitches make room for a finger or the mouse
+  const ex=c+.5-o.px,ey=r+.5-o.py,e=Math.hypot(ex,ey);
+  if(layer&&e<3){const f=(3-e)*.45/(e||1);dx+=ex*f;dy+=ey*f}
+  const an=h*6.28+(1-p)*4,far=(1-p)*(6+h*6);
+  x.globalAlpha=Math.min(1,p*1.6);
+  const X=(c+3+dx+Math.cos(an)*far)*s,Y=(r+3+dy+Math.sin(an)*far)*s;
+  if(layer){x.fillStyle='#00000030';x.fillRect(X+s*.12,Y+s*.2,s,s)}
+  knot(x,X,Y,s,!layer?o.g:k==='#'?o.a:o.b,r,c,li);
+ }
+ x.globalAlpha=1;
+}
+
+/* ---------- rugs ---------- */
+const N=47,line=f=>Array.from({length:N},(_,c)=>f(c));
+const band=k=>{const [g,a,b,...m]=M[k];return [line(()=>g),...m.map(s=>line(c=>({'#':a,o:b})[s[c%12]]||g)),line(()=>g)]};
+const edge=(a,b)=>[line(()=>W),...[0,1,2].map(r=>line(c=>Math.abs(c%6-3)<=r?a:b)),line(()=>W)];
+const strands=(f,g,fill)=>Array.from({length:21},(_,r)=>line(c=>{
+ const a=Math.abs(r-f(c))<1.6,b=Math.abs(r-g(c))<1.6;
+ if(a&&b)return Math.floor(c/12)%2?P:S;return a?P:b?S:fill(r,c)}));
+const HEART=['.##.##.','#######','#######','.#####.','..###..','...#...'],wv=c=>7.5*Math.cos((c-23)*Math.PI/15.5);
+const base=[...edge(P,T),...band('step'),...edge(R,S)];
+const ends={
+ yes:[...strands(c=>10-wv(c),c=>10+wv(c),(r,c)=>HEART[r-7]?.[c-20]==='#'?W:Math.abs(r-10)<Math.abs(wv(c))?R:T),...edge(S,P).slice(0,4)],
+ friend:[...strands(c=>7+wv(c)*.55,c=>13+wv(c)*.55,()=>T),...edge(S,P).slice(0,4)],
+ time:edge(S,P)};
+const rug=(cv,rows,total,shown)=>({cv,rows,total,shown,off:document.createElement('canvas'),key:''});
+const topRows=[...edge(R,S),...band('hand'),...edge(P,T),...band('sun'),...edge(T,P)];
+const A=rug($('top'),topRows,topRows.length+11,still||!G?topRows.length:0),B=rug($('end'),base,base.length+25,base.length);
+function drawRug(o,t){
+ const cols=N+6,tot=o.total+5,[x,w]=fit(o.cv,tot/cols),s=w/cols,q=o.cv.width/w,key=o.shown+'|'+w+o.rows.length+o.id;
+ const f=o.off,full=Math.floor(o.shown),part=o.shown-full;
+ if(o.key!==key){ // re-knot only while weaving
+  o.key=key;f.width=N*s*q;f.height=o.total*s*q;const y=f.getContext('2d');y.scale(q,q);
+  y.fillStyle='#2f0613b0';y.fillRect(0,0,N*s,o.total*s);y.fillStyle='#fff4ee77';
+  for(let c=0;c<N;c++)y.fillRect((c+.42)*s,0,Math.max(1,s*.14),o.total*s);
+  for(let r=0;r<Math.min(o.rows.length,full+1);r++)for(let c=0;c<N;c++){
+   if(r===full&&(r%2?N-c:c)>part*N)continue;knot(y,c*s,r*s,s,o.rows[r][c],r,c)}
+ }
+ const sway=y=>still?0:Math.sin(t*1.1+y*2.4)*y*1.3;
+ const H=o.total,X=y=>(3+sway(y/H))*s;
+ for(let r=0;r<H;r++)x.drawImage(f,0,r*s*q,N*s*q,s*q+1,X(r),(r+2)*s,N*s,s+.6);
+ // the two loose threads: pink is her, saffron is him
+ if(o.shown<H-1){x.lineWidth=s*.85;x.lineCap='round';
+  for(const [k,c,ph] of [[P,19,0],[S,27,2]]){x.strokeStyle=k;x.beginPath();
+   for(let y=Math.ceil(o.shown);y<=H-1;y+=.5){const n=y-o.shown,z=X(y)+(c+.5+Math.sin(n*.55-t*(still?0:1.6)+ph)*Math.min(1.5,n*.2))*s;n<.6?x.moveTo(z,(y+2)*s):x.lineTo(z,(y+2)*s)}x.stroke()}}
+ if(part>.01&&full<o.rows.length){const c=full%2?N*(1-part):N*part;x.fillStyle='#d99a5b';x.beginPath();x.ellipse(X(full)+c*s,(full+2.5)*s,s*2.6,s*.8,0,0,7);x.fill();x.fillStyle=full%2?P:S;x.fillRect(X(full)+(c-1)*s,(full+2.2)*s,s*2,s*.6)}
+ const beam=(bx,by)=>{x.fillStyle='#6b3a1f';x.fillRect(bx,by,(N+3)*s,s*1.7);x.fillStyle='#9a5c36';x.fillRect(bx,by,(N+3)*s,s*.5)};
+ beam(1.5*s,.4*s);beam(X(H)-1.5*s,(H+2)*s);
+}
+
+/* ---------- woven hearts that burst from a tap ---------- */
+const fx=$('fx'),fc=fx.getContext('2d');let bits=[];
+function burst(x,y,n,pow){if(still)return;
+ for(let i=0;i<n;i++){const a=Math.random()*6.28,v=pow*(.3+Math.random());
+  bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-pow*.5,s:1.6+Math.random()*3.2,c:[P,S,W,R][i%4],l:1,g:Math.random()*6})}}
+function drawFx(){
+ if(!bits.length){if(fx.width>1)fx.width=fx.height=1;return}
+ const w=innerWidth,h=innerHeight;if(fx.width!==w||fx.height!==h){fx.width=w;fx.height=h}
+ fc.clearRect(0,0,w,h);
+ for(const b of bits){b.x+=b.vx+Math.sin(b.g+=.07)*.6;b.y+=b.vy;b.vx*=.97;b.vy=b.vy*.97+.035;b.l-=.0075;
+  fc.globalAlpha=Math.max(0,Math.min(1,b.l*2));fc.fillStyle=b.c;
+  HEART.forEach((r,j)=>{for(let i=0;i<7;i++)if(r[i]==='#')fc.fillRect(b.x+(i-3.5)*b.s,b.y+(j-3)*b.s,b.s-.4,b.s-.4)})}
+ bits=bits.filter(b=>b.l>0&&b.y<h+40);
+}
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
+addEventListener('pointerdown',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight;if(!e.target.closest?.('#go'))burst(e.clientX,e.clientY,7,4)});
+
+/* ---------- scene by scene ---------- */
+const seen=new Set();let cur=0;
+const cut=(el,type)=>self.SplitText?new SplitText(el,{type})[type.includes('chars')?'chars':'words']:[el];
+function build(){
+ return secs.map((s,i)=>{
+  const tl=G.timeline({paused:true}),h=s.querySelector('h1,h2'),ps=s.querySelectorAll('p'),o=motifs.find(m=>s.contains(m.cv));
+  if(o)tl.to(o,{in:1,duration:2.2,ease:'none'},0);
+  if(!i)tl.to(A,{shown:topRows.length,duration:4,ease:'power1.inOut'},.2);
+  tl.from(cut(h,'words,chars'),{yPercent:110,rotation:()=>G.utils.random(-25,25),opacity:0,duration:.9,ease:'back.out(1.8)',stagger:.025},.25);
+  if(s.matches('.true'))ps.forEach((p,j)=>tl.from(cut(p,'words'),{opacity:0,filter:'blur(8px)',y:8,duration:.7,stagger:.075},j?'>.35':1.1));
+  else tl.from([...ps].flatMap(p=>cut(p,'words')),{opacity:0,y:18,duration:.6,ease:'power2.out',stagger:.018},.8);
+  if(s.matches('.ask'))tl.from('#go button',{y:40,opacity:0,duration:.7,ease:'back.out(1.6)',stagger:.12},1.5);
+  return tl})}
+let tls=null;
+const visible=new Set([secs[0]]);
+const io=new IntersectionObserver(es=>{for(const e of es){
+ e.isIntersecting?visible.add(e.target):visible.delete(e.target);
+ if(e.intersectionRatio>.45){const i=secs.indexOf(e.target);cur=i;$('next').hidden=i===secs.length-1;$('next').textContent=i?'Next':'Begin';seen.add(i);tls?.[i].play()}
+}},{threshold:[0,.46]});
+const start=()=>{if(G&&!still&&!tls)tls=build();secs.forEach(s=>io.observe(s))};
+Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,1500))]).then(start);
+
+const goTo=i=>secs[Math.max(0,Math.min(secs.length-1,i))].scrollIntoView({behavior:still?'auto':'smooth'});
+$('next').addEventListener('click',()=>goTo(cur+1));
+addEventListener('keydown',e=>{
+ if(e.target.closest?.('button')&&(e.key===' '||e.key==='Enter'))return;
+ const d={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];
+ if(d){e.preventDefault();if(!e.repeat)goTo(cur+d)}});
+
+/* ---------- her answer ---------- */
+const words={
+ yes:['Then it’s finished, and it’s ours','The pink thread is you, the saffron one is me. Come and tell me yourself, please. I want to hear it in that accent.'],
+ time:['Then the loom waits','Take all the time you need. I won’t rush you or keep asking. Talk to me when you’re ready, about this or about anything else.'],
+ friend:['Then we finish it as friends','Two threads, side by side, and still a beautiful rug. Thank you for being honest with me. Nothing I wrote about you changes, and I’m still here.']};
+$('go').addEventListener('click',e=>{
+ const id=e.target.closest('button')?.id;if(!id)return;
+ for(const b of $('go').children)b.setAttribute('aria-pressed',b.id===id);
+ const h=document.createElement('h2'),p=document.createElement('p');
+ [h.textContent,p.textContent]=words[id];$('say').replaceChildren(h,p);
+ B.rows=[...base,...ends[id]];B.id=id;bits=[];
+ $('end').setAttribute('aria-label',{yes:'The finished rug: the pink and saffron threads interlace around a heart',friend:'The finished rug: the pink and saffron threads run side by side',time:'The rug with one more border woven, the two threads still waiting'}[id]);
+ if(!G||still){B.shown=B.rows.length;love=id==='yes'?1:0;if(still)frame();return}
+ G.killTweensOf(B);B.shown=base.length;
+ G.from([h,p],{y:24,opacity:0,duration:.8,stagger:.15,ease:'power2.out'});
+ G.to(self.lv,{v:id==='yes'?1:0,duration:3,onUpdate:()=>love=lv.v});
+ G.to(B,{shown:B.rows.length,duration:id==='time'?1.6:4.5,ease:'none',onComplete:()=>{
+  if(id!=='yes')return;
+  const q=$('end').getBoundingClientRect(),X=q.left+q.width/2,Y=q.top+q.height*.72;
+  [0,350,800].forEach((d,i)=>setTimeout(()=>B.id==='yes'&&burst(X,Y,38,9+i*3),d))}});
+});
+self.lv={v:0};
+
+const t0=performance.now();
+function frame(){
+ const t=still?2:(performance.now()-t0)/1000;back(t);
+ if(visible.has(secs[0]))drawRug(A,t);
+ if(visible.has(secs[8]))drawRug(B,t);
+ for(const o of motifs)if(visible.has(o.cv.closest('section')))drawMotif(o,t);
+ drawFx();if(!still)requestAnimationFrame(frame)}
+frame();
+if(still){addEventListener('scroll',frame,{passive:true});addEventListener('resize',frame)}
+}</script>
+</body></html>
